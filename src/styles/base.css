@@ -1,0 +1,52 @@
+:root{--cielo:#A6D2F6;--ombrello:#FF7A1F;--intonaco:#FFD3A8;--notte:#241A45;--rosa:#FFB3C7;--ink:#241A45;color-scheme:light;--lato:clamp(18px,4vw,48px)}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cielo);color:var(--ink);font:18px/1.55 "Instrument Sans Variable",Arial,sans-serif;overflow-x:clip;transition:background-color .7s,color .5s}
+body[data-c=intonaco]{background:var(--intonaco)}body[data-c=notte]{background:var(--notte);--ink:#fff}body[data-c=rosa]{background:var(--rosa)}body[data-c=ombrello]{background:var(--ombrello)}body[data-c=bianco]{background:#fff}
+h1,h2,h3,.tit{font-family:"Gabarito Variable",Arial,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,84px)}h3{font-size:clamp(25px,2.6vw,36px);line-height:1.1}p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.18em}a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+img{max-width:100%}
+.w{width:100%;max-width:1240px;margin-inline:auto;padding-inline:var(--lato)}
+.btn{display:inline-block;background:var(--ink);color:#fff;font:700 18px/1.3 "Instrument Sans Variable",Arial,sans-serif;padding:14px 24px;border:0;border-radius:999px;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.chiaro{background:#fff;color:#241A45}.btn.caldo{background:var(--ombrello);color:#241A45}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+body[data-c=notte] main .btn:not(.chiaro,.caldo,.foglio .btn){background:#fff;color:#241A45}
+.fonte{font-size:15px;line-height:1.45}
+.lead{margin-top:20px;font-size:clamp(18px,1.6vw,22px);max-width:36em}
+.sez{padding:clamp(76px,12vh,140px) 0}
+.salta{position:absolute;left:12px;top:-60px;background:#fff;color:#241A45;padding:10px 16px;z-index:30;border-radius:8px}.salta:focus{top:12px}
+.nav{position:fixed;inset:0 0 auto;z-index:20;padding:16px clamp(14px,3vw,32px);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+.nav>*{pointer-events:auto;background:#fff;color:#241A45;border-radius:26px;box-shadow:0 2px 14px rgba(36,26,69,.12)}
+.nav .n{font-family:"Gabarito Variable",Arial;font-weight:800;font-size:19px;text-decoration:none;padding:10px 18px;white-space:nowrap}
+.menu{display:flex;padding:4px}.menu nav{display:flex}.menu a{font-size:16px;font-weight:600;text-decoration:none;padding:9px 14px;border-radius:999px;white-space:nowrap}
+.menu a:hover,.menu a[aria-current],.menu a.on{background:#FFD3A8}.menu a.lin{border-left:0;color:#241A45}
+.menu button{display:none}
+@media(max-width:860px){
+.menu{flex-direction:column;align-items:stretch}.menu button{display:block;order:-1;align-self:flex-end;border:0;background:none;color:#241A45;font:700 16px/1.4 "Instrument Sans Variable",Arial;padding:9px 14px;min-height:42px;cursor:pointer;border-radius:999px}
+.menu nav,.menu .lin{display:none}.menu.aperto nav{display:grid;padding:4px 6px}.menu.aperto .lin{display:block;margin:0 6px 8px}.menu.aperto a{font-size:20px;padding:11px 14px}
+}
+/* pagine interne */
+.testata{padding:clamp(120px,20vh,200px) 0 clamp(40px,7vh,80px)}
+.testata h1{font-size:clamp(44px,8.2vw,128px);line-height:.95;letter-spacing:-.04em;max-width:11em}
+.testata .lead{font-size:clamp(20px,2vw,27px);line-height:1.42;max-width:32em;margin-top:26px}
+.schede{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:34px 22px;margin-top:44px}
+.scheda{display:block;text-decoration:none}.scheda img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;display:block;transition:transform .35s}
+.scheda:hover img{transform:scale(.975) rotate(-.5deg)}.scheda h3{font-size:26px;margin-top:14px}.scheda:hover h3{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:.07em}
+.scheda p{font-size:17px;line-height:1.45;margin-top:8px}.scheda .fonte{font-weight:600}
+.piede{padding:44px 0 34px;background:#241A45;color:#fff}.piede .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;align-items:baseline}
+.piede .tit{font-size:26px;text-decoration:none}.piede nav{display:flex;flex-wrap:wrap;gap:4px 22px}.piede nav a{padding:8px 0;font-weight:600}
+.passa{display:block;text-decoration:none}.passa span{font-weight:600}.passa .tit{display:block;font-size:clamp(38px,7vw,104px);line-height:.95;letter-spacing:-.04em;margin-top:10px}.passa:hover .tit{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.1em}
+/* lettore video */
+dialog.lettore{border:0;padding:0;background:#000;border-radius:22px;overflow:hidden;height:min(92svh,860px);aspect-ratio:9/16;max-width:94vw;max-height:none}
+dialog.lettore::backdrop{background:rgba(20,12,45,.82)}dialog.lettore iframe{width:100%;height:100%;border:0;display:block}
+dialog.lettore button{position:absolute;right:10px;top:10px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#241A45;font:700 22px/1 Arial;cursor:pointer}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.nav,.piede{display:none}body{background:#fff!important;color:#000}}
+.elenco{list-style:none;margin:44px 0 0;padding:0}
+.elenco li>a,.elenco li>div{display:grid;grid-template-columns:10.5em minmax(0,1.5fr) minmax(0,1fr);gap:4px 28px;align-items:baseline;padding:20px 0;border-top:2px solid var(--ink);text-decoration:none;transition:padding .3s,background .3s}
+.elenco li>a:hover{padding-inline:18px;background:var(--intonaco);color:#241A45}
+.elenco strong{font-family:"Gabarito Variable",Arial;font-weight:700;font-size:clamp(21px,2.2vw,30px);line-height:1.12}
+.elenco time,.elenco span{font-size:16px}
+@media(max-width:760px){.elenco li>a,.elenco li>div{grid-template-columns:1fr}}

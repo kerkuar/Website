@@ -1,0 +1,32 @@
+---
+import { marked } from 'marked';
+import Base from '../layouts/Base.astro';
+import saggi from '../data/saggi.json';
+import { url, urlSaggio, data } from '../lib.js';
+const { a, corpo } = Astro.props; const l = a.lang, it = l === 'it';
+let md = corpo.replace(/\]\(images\//g, '](/img/saggi/'), nota = null;
+md = md.replace(/\{\{source:\s*([^|]*)\|([^|]*)\|([^}]*)\}\}\s*/g, (_, p, n, u) => { nota = [p.trim(), n.trim(), u.trim()]; return ''; });
+const html = marked.parse(md, { gfm: true });
+const gemello = { 'il-pellicano-e-il-fenicottero': 'the-pelican-and-the-flamingo', 'the-pelican-and-the-flamingo': 'il-pellicano-e-il-fenicottero' }[a.slug];
+const altra = gemello ? urlSaggio(saggi.find(x => x.slug === gemello)) : url('saggi', it ? 'en' : 'it');
+const S = saggi.filter(x => !x.esterno && (it ? x.slug !== 'the-pelican-and-the-flamingo' : x.lang === 'en')), poi = S[(S.indexOf(a) + 1) % S.length];
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.summary, datePublished: a.date, inLanguage: l, image: new URL(a.immagine, Astro.site).href, author: { '@type': 'Person', name: 'Andi Shehu', url: 'https://andishehu.eu' } };
+---
+<Base l={l} pagina="saggi" titolo={a.title} descr={a.summary} colore="rosa" altra={altra} solo={!gemello} immagine={a.immagine}>
+<script slot="testa" type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+<article>
+<header class="testata"><div class="w"><h1>{a.title}</h1><p class="lead">{a.subtitle}</p><p class="data"><time datetime={a.date}>{data(a.date, l)}</time>, {a.reading_time.replace('min', it ? 'minuti' : 'minutes')}{nota && <>. {nota[0]} <a href={nota[1 + 1]}>{nota[1]}</a></>}</p></div>
+<figure><img src={a.immagine} alt=""><figcaption>{a.hero_caption}</figcaption></figure></header>
+<div class="testo" data-c="bianco" set:html={html} />
+</article>
+<section class="sez" data-c="cielo"><div class="w"><a class="passa" href={urlSaggio(poi)}><span>{it ? 'Il prossimo saggio' : 'Next essay'}</span><b class="tit">{poi.title}</b></a></div></section>
+</Base>
+<style is:global>
+.testata h1{max-width:12em}.data{margin-top:22px;font-weight:600}
+article figure{margin:clamp(32px,6vh,64px) auto 0;max-width:1240px;padding-inline:var(--lato)}article figure img{display:block;width:100%;max-height:78svh;object-fit:cover;border-radius:32px}figcaption{font-size:15px;margin-top:10px}
+.testo{max-width:41rem;margin:0 auto;padding:clamp(40px,7vh,80px) 20px 60px;font-size:20px;line-height:1.66}
+.testo p,.testo ul,.testo ol,.testo blockquote{margin:0 0 1.15em}.testo h2{font-size:clamp(30px,3.6vw,44px);margin:1.6em 0 .6em;line-height:1.06}.testo h3{margin:1.4em 0 .5em}
+.testo blockquote{margin-inline:0;padding:22px 26px;background:var(--intonaco);border-radius:22px;color:#241A45}.testo blockquote p:last-child{margin:0}
+.testo img{display:block;width:100%;height:auto;border-radius:22px}.testo hr{border:0;height:3px;width:80px;background:currentColor;margin:2.4em 0}.testo a{text-decoration-thickness:.08em;overflow-wrap:anywhere}
+@media(max-width:760px){.testo{font-size:18.5px}article figure img{border-radius:22px}}
+</style>

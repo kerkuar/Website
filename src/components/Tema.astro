@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from './Video.astro';
+import Foia from './Foia.astro';
+import Domande from './Domande.astro';
+import { temi } from '../data/temi.js';
+import video from '../data/video.json';
+import saggi from '../data/saggi.json';
+import { url, urlSaggio } from '../lib.js';
+const { l, k } = Astro.props; const it = l === 'it';
+const T = temi[k], t = T[l], poi = temi[T.poi][l];
+const vai = (h) => h === 'scrivi' ? url('scrivi', l) : h.startsWith('saggio:') ? urlSaggio(saggi.find(a => a.slug === h.slice(7))) : h.startsWith('yt:') ? `https://www.youtube.com/shorts/${h.slice(3)}` : h;
+const yt = (h) => h.startsWith('yt:') ? h.slice(3) : undefined;
+const V = T.video.map(i => video.find(v => v.id === i));
+const A = T.saggi.map(s => saggi.find(a => a.slug === s)).filter(a => a.slug !== (it ? 'the-pelican-and-the-flamingo' : 'il-pellicano-e-il-fenicottero'));
+---
+<Base l={l} pagina={k} titolo={t.nome} descr={t.descr} colore={T.colore} immagine={T.foto}>
+<section class="testata apri"><div class="w"><p class="tit nome">{t.nome}</p><h1>{t.h1}</h1><p class="lead">{t.lead}</p></div><img src={T.foto} alt={t.alt}></section>
+{t.capitoli.map(([h, p, links, id], i) => <section class="cap" id={id} data-c={i % 2 ? T.colore : 'bianco'}><div class="w"><h2>{h}</h2><div>{p.map(x => <p>{x}</p>)}<div class="btns">{links.map(([n, u], j) => <a class={`btn ${j ? 'chiaro' : ''}`} href={vai(u)} data-yt={yt(u)}>{n}</a>)}</div></div></div></section>)}
+{T.strumento === 'foia' && <Foia l={l} />}
+{T.strumento === 'domande' && <Domande l={l} />}
+<section class="sez" data-c={T.colore}><div class="w"><h2>{it ? 'Da vedere e da leggere' : 'Watch and read'}</h2>
+<div class="misto">{V.map(v => <Video v={v} l={l} />)}{A.map(a => <a class="vid2" href={urlSaggio(a)}><img src={a.immagine} alt="" loading="lazy"><b><span class="t" lang={a.lang}>{a.title}</span></b><span>{a.testata ? (it ? 'Articolo su ' : 'Article in Italian, ') + a.testata : it ? (a.lang === 'en' ? 'Saggio, in inglese' : 'Saggio') : 'Essay'}</span></a>)}</div></div></section>
+<section class="sez" data-c="ombrello"><div class="w fai"><h2>{t.fai[0]}</h2><div><p class="lead">{t.fai[1]}</p><div class="btns">{t.fai[2].map(([n, u]) => <a class="btn" href={vai(u)}>{n}</a>)}</div></div></div></section>
+<section class="sez" data-c={temi[T.poi].colore}><div class="w"><a class="passa" href={url(T.poi, l)}><span>{it ? 'Il prossimo tema' : 'Next topic'}</span><b class="tit">{poi.nome}</b></a></div></section>
+</Base>
+<style>
+.apri{padding-bottom:0}.nome{font-size:clamp(20px,2vw,26px);margin-bottom:16px;letter-spacing:-.01em}
+.apri>img{display:block;width:calc(100% - 2*var(--lato));max-width:1144px;margin:clamp(36px,6vh,64px) auto 0;height:min(60svh,620px);object-fit:cover;object-position:50% 62%;border-radius:32px}
+.cap{padding:clamp(64px,10vh,120px) 0}.cap .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,6vw,96px);align-items:start}
+.cap h2{font-size:clamp(34px,4.6vw,66px);position:sticky;top:110px}.cap p{font-size:clamp(18px,1.55vw,21px);line-height:1.55}.cap p+p{margin-top:18px}
+.misto{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,230px),1fr));gap:34px 20px;margin-top:44px;align-items:start}
+.vid2{text-decoration:none;display:block}.vid2 img{display:block;width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:22px;transition:transform .35s}.vid2:hover img{transform:scale(.975) rotate(.5deg)}
+.vid2 b{display:block;font-family:"Gabarito Variable",Arial;font-weight:700;font-size:23px;line-height:1.12;margin-top:14px}.vid2>span{display:block;font-size:16px;margin-top:6px}
+.fai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,6vw,96px)}.fai .lead{margin-top:6px}
+@media(max-width:820px){.cap .w,.fai{grid-template-columns:1fr}.cap h2{position:static}.apri>img{height:44svh;border-radius:24px}}
+</style>

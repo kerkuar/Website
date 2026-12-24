@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import lavori from '../data/lavori.json';
+import { url, data } from '../lib.js';
+const { l } = Astro.props; const it = l === 'it';
+const tipi = { campagne: it ? 'Campagne' : 'Campaigns', scritti: it ? 'Scritti' : 'Writing', aula: it ? 'Laboratori e incontri' : 'Workshops and events', stampa: it ? 'Interviste' : 'Interviews' };
+const quando = (d) => d.length === 7 ? new Date(d + '-15T12:00:00Z').toLocaleDateString(it ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric' }) : data(d, l);
+const altri = [
+  ['Il Fatto Quotidiano', 'https://www.ilfattoquotidiano.it/2026/08/08/liti-temerarie-decreto-parlamento-approvazione-notizie/8473582/'], ['L’Indipendente', 'https://www.lindipendente.online/2026/08/10/la-commissione-approva-la-norma-truffa-per-non-proteggere-i-giornalisti-dalle-querele-temerarie/'], ['Prima Comunicazione', 'https://www.primaonline.it/2026/08/03/480054/querele-bavaglio-the-good-lobby-il-decreto-lascia-fuori-i-processi-penali-e-oltre-nove-casi-italiani-su-dieci/']];
+---
+<Base l={l} pagina="lavori" titolo={it ? 'Lavori' : 'Work'} descr={it ? 'Campagne, report, articoli, laboratori e interviste.' : 'Campaigns, reports, articles, workshops and interviews.'} colore="cielo">
+<section class="testata"><div class="w"><h1>{it ? 'Fatto insieme ad altri' : 'Made with other people'}</h1><p class="lead">{it ? 'Quasi niente di quello che trovi qui è di una persona sola. Dietro ci sono The Good Lobby Italia, Foia4Italy, CASE Italia, A Sud e molti volontari.' : 'Hardly anything on this page was done by one person. Behind it are The Good Lobby Italia, Foia4Italy, CASE Italia, A Sud and many volunteers.'}</p></div></section>
+<section class="corpo" data-c="bianco"><div class="w">
+<div class="filtri" role="group" aria-label={it ? 'Mostra' : 'Show'}><button type="button" aria-pressed="true" data-f="">{it ? 'Tutto' : 'Everything'}</button>{Object.entries(tipi).map(([k, n]) => <button type="button" aria-pressed="false" data-f={k}>{n}</button>)}</div>
+<ul class="elenco">{lavori.map(x => <li data-t={x.tipo}><a href={x.url}><time datetime={x.data}>{quando(x.data)}</time><strong>{x[l][0]}</strong><span>{x[l][1]}</span></a></li>)}</ul>
+<p class="lead" style="margin-top:56px">{it ? 'Della campagna sulle cause bavaglio hanno scritto ' : 'The campaign on gagging lawsuits was covered by '}{altri.map(([n, u], i) => <>{i === 2 ? (it ? ' e ' : ' and ') : i ? ', ' : ''}<a href={u}>{n}</a></>)}.</p>
+<div class="btns"><a class="btn" href={url('scrivi', l) + '?per=intervista'}>{it ? 'Chiedi un’intervista' : 'Ask for an interview'}</a></div></div></section>
+</Base>
+<style>
+.corpo{padding:20px 0 130px}.filtri{display:flex;flex-wrap:wrap;gap:8px}
+.filtri button{font:600 17px/1.3 "Instrument Sans Variable",Arial;color:#241A45;background:#DDEEFC;border:0;border-radius:999px;padding:12px 18px;cursor:pointer}.filtri button[aria-pressed=true]{background:#241A45;color:#fff}
+li[hidden]{display:none}
+</style>
+<script>
+const b = [...document.querySelectorAll<HTMLButtonElement>('.filtri button')];
+b.forEach(x => x.onclick = () => { b.forEach(y => y.setAttribute('aria-pressed', String(y === x))); document.querySelectorAll<HTMLElement>('.elenco li').forEach(li => li.hidden = !!x.dataset.f && li.dataset.t !== x.dataset.f); });
+</script>

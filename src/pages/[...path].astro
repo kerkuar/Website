@@ -1,0 +1,23 @@
+---
+import { rotte, urlSaggio } from '../lib.js';
+import saggi from '../data/saggi.json';
+import Home from '../components/Home.astro';
+import Tema from '../components/Tema.astro';
+import PagVideo from '../components/PagVideo.astro';
+import PagSaggi from '../components/PagSaggi.astro';
+import Saggio from '../components/Saggio.astro';
+import PagLavori from '../components/PagLavori.astro';
+import PagAula from '../components/PagAula.astro';
+import PagChi from '../components/PagChi.astro';
+import PagScrivi from '../components/PagScrivi.astro';
+export function getStaticPaths() {
+  const testi = import.meta.glob('../saggi/*.md', { query: '?raw', import: 'default', eager: true });
+  return [
+    ...Object.entries(rotte).flatMap(([k, [it, en]]) => [{ params: { path: it || undefined }, props: { k, l: 'it' } }, { params: { path: en }, props: { k, l: 'en' } }]),
+    ...saggi.filter(a => !a.esterno).map(a => ({ params: { path: urlSaggio(a).slice(1, -1) }, props: { k: 'saggio', a, corpo: testi[`../saggi/${a.slug}.md`] } })),
+  ];
+}
+const { k, l, a, corpo } = Astro.props;
+const P = { home: Home, video: PagVideo, saggi: PagSaggi, lavori: PagLavori, aula: PagAula, chi: PagChi, scrivi: PagScrivi, saggio: Saggio }[k] ?? Tema;
+---
+<P l={l} k={k} a={a} corpo={corpo} />

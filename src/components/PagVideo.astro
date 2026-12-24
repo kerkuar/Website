@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import video from '../data/video.json';
+import ultimi from '../data/ultimi.json';
+import { url, data } from '../lib.js';
+import { temi } from '../data/temi.js';
+const { l } = Astro.props; const it = l === 'it';
+const nuovi = ultimi.filter(u => !video.some(v => v.id === u.id)).slice(0, 8);
+---
+<Base l={l} pagina="video" titolo={it ? 'Video' : 'Videos'} descr={it ? 'Storie in due minuti, con le fonti per controllarle.' : 'Two-minute stories, with sources so you can check them.'} immagine="/img/video/mWwcoUOSuVA.jpg">
+<section class="testata"><div class="w"><h1>{it ? 'Due minuti per storia' : 'Two minutes a story'}</h1><p class="lead">{it ? 'I video sono in inglese. Sotto ognuno trovi le fonti, per controllare, contestare o andare avanti da solo.' : 'Under each one you’ll find the sources, so you can check them, argue with them or carry on from there.'}</p></div></section>
+<section data-c="cielo"><div class="w righe">{video.map(v => <article id={v.id}><a class="fotog" href={`https://www.youtube.com/shorts/${v.id}`} data-yt={v.id} data-titolo={v[l][0]} aria-label={(it ? 'Guarda: ' : 'Watch: ') + v[l][0]}><img src={`/img/video/${v.id}.jpg`} alt="" loading="lazy"><i aria-hidden="true"></i></a>
+<div><h2>{v[l][0]}</h2><p>{v[l][1]}</p><p class="tema"><a href={url(v.tema, l)}>{temi[v.tema][l].nome}</a></p><details><summary>{it ? 'Fonti' : 'Sources'}</summary><ul>{v.fonti.map(([n, u]) => <li>{u ? <a href={u}>{n}</a> : n}</li>)}</ul></details></div></article>)}</div></section>
+{nuovi.length > 0 && <section class="sez" data-c="intonaco"><div class="w"><h2>{it ? 'Gli ultimi dal canale' : 'Latest from the channel'}</h2><div class="nuovi">{nuovi.map(v => <a href={`https://www.youtube.com/shorts/${v.id}`} data-yt={v.id} data-titolo={v.titolo}><img src={`/img/video/${v.id}.jpg`} alt="" loading="lazy"><b lang="en">{v.titolo}</b><time datetime={v.data}>{data(v.data, l)}</time></a>)}</div><div class="btns"><a class="btn" href="https://www.youtube.com/@shehuandi">{it ? 'Tutto il canale su YouTube' : 'The whole channel on YouTube'}</a></div></div></section>}
+</Base>
+<style>
+.righe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px clamp(28px,5vw,72px);padding-bottom:110px}
+article{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:24px;align-items:start}
+.fotog{position:relative;display:block}.fotog img{display:block;width:100%;aspect-ratio:9/15;object-fit:cover;border-radius:22px;transition:transform .35s}.fotog:hover img{transform:scale(.98) rotate(-.5deg)}
+.fotog i{position:absolute;left:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:#fff}.fotog i::after{content:"";position:absolute;left:20px;top:15px;border-left:17px solid #241A45;border-block:11px solid transparent}
+h2{font-size:clamp(28px,2.7vw,40px)}article p{margin-top:14px}.tema{font-weight:700}details{margin-top:14px;font-size:16px}summary{cursor:pointer;font-weight:700}ul{padding-left:1.1em;margin:10px 0 0}li{margin-bottom:6px}
+.sez h2{font-size:clamp(38px,6vw,84px)}
+.nuovi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px;margin-top:44px}.nuovi a{text-decoration:none}.nuovi img{display:block;width:100%;aspect-ratio:9/14;object-fit:cover;object-position:50% 30%;border-radius:20px}.nuovi b{display:block;font-family:"Gabarito Variable",Arial;font-size:21px;line-height:1.14;margin-top:12px}.nuovi time{font-size:15px}
+@media(max-width:1000px){.righe{grid-template-columns:1fr}article{grid-template-columns:minmax(0,220px) minmax(0,1fr)}}
+@media(max-width:640px){.nuovi{grid-template-columns:repeat(2,minmax(0,1fr))}article{grid-template-columns:1fr}.fotog{max-width:280px}}
+</style>

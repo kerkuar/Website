@@ -1,0 +1,48 @@
+---
+const { l } = Astro.props; const it = l === 'it'; const _ = (a, b) => it ? a : b;
+---
+<section class="sez" id="scrivila" data-c="bianco"><div class="w">
+<h2>{_('Scrivila adesso', 'Write one now')}</h2>
+<p class="lead">{_('Quattro campi e la richiesta è pronta da copiare. Quello che scrivi resta in questa pagina.', 'Fill in four fields and the request is ready to copy. The letter is in Italian, because Italian offices will read it. What you type stays on this page.')}</p>
+<form class="foia" data-ok={_('Copiata', 'Copied')} data-no={_('Seleziona il testo e copialo', 'Select the text and copy it')}>
+<div class="campi">
+<label>{_('A quale ufficio?', 'Which office?')}<input name="ente" placeholder="Comune di Ancona, Settore Ambiente" autocomplete="off"></label>
+<label>{_('Quali documenti o dati?', 'Which documents or data?')}<textarea name="doc" rows="4" placeholder="i verbali dei controlli sulla qualità dell’acqua nelle scuole comunali"></textarea></label>
+<p class="nota" aria-live="polite"></p>
+<div class="due-c"><label>{_('Dal', 'From')}<input name="da" placeholder="1° gennaio 2024" autocomplete="off"></label><label>{_('Al', 'To')}<input name="a" placeholder="31 dicembre 2026" autocomplete="off"></label></div>
+</div>
+<div class="foglio"><div class="lettera" lang="it" tabindex="0" role="region" aria-label={_('Testo della richiesta', 'Text of the request')}></div><button class="btn" type="button">{_('Copia il testo', 'Copy the text')}</button></div>
+</form>
+<div class="dopo">
+<div><h3>{_('Poi mandala', 'Then send it')}</h3><p>{_('Da una PEC all’indirizzo PEC dell’ente, che trovi sul suo sito. Se non hai una PEC, manda un’email con la copia di un documento d’identità. Conserva la ricevuta.', 'Send it to the office’s certified email address (PEC), listed on its website. Without a PEC of your own, use normal email and attach a copy of your ID. Keep the receipt.')}</p></div>
+<div><h3>{_('Aspetta trenta giorni', 'Wait thirty days')}</h3><p>{_('È il termine di legge. Può allungarsi se l’ufficio deve avvisare qualcuno a cui i documenti si riferiscono.', 'That is the legal deadline. It can be longer if the office has to notify somebody the documents concern.')}</p></div>
+<div><h3>{_('Se dicono no, o tacciono', 'If they refuse, or go quiet')}</h3><p>{_('Chiedi il riesame al responsabile della trasparenza dello stesso ente: è gratuito. Per Comuni e Regioni c’è anche il difensore civico regionale, gratuito. Dopo resta il TAR, che costa.', 'Ask the transparency officer of the same body to review the decision. It’s free. For municipalities and regions there is also the regional ombudsman, free too. After that comes the administrative court, which costs money.')}</p></div>
+</div>
+<p class="fonte" style="margin-top:34px">{_('Riferimenti: articoli 5 e 5-bis del decreto legislativo 33/2013. Per un caso delicato conviene sentire un avvocato.', 'Legal basis: articles 5 and 5-bis of Italian legislative decree 33/2013. If your case is a delicate one, talk to a lawyer.')}</p>
+</div></section>
+<style>
+.foia{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:44px;align-items:start}
+.campi{display:grid;gap:18px}.foia label{display:block;font-weight:700}
+.foia input,.foia textarea{display:block;width:100%;margin-top:8px;font:400 18px/1.4 "Instrument Sans Variable",Arial;color:#241A45;background:#EAF4FD;border:2px solid #241A45;border-radius:14px;padding:12px 14px}
+.foia ::placeholder{color:#5b5478;opacity:1}
+.due-c{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nota{color:#241A45;font-size:16px;background:#FFD3A8;border-radius:14px;padding:12px 14px}.nota:empty{display:none}
+.foglio{color:#241A45;--ink:#241A45;background:#FFD3A8;border-radius:28px;padding:clamp(20px,3vw,40px)}
+.lettera{white-space:pre-wrap;font-size:17px;line-height:1.55;margin-bottom:24px}.lettera :global(mark){background:#fff;color:inherit;padding:0 .2em;border-radius:.3em}
+.dopo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:30px;margin-top:60px}.dopo>div{border-top:3px solid currentColor;padding-top:16px}.dopo p{margin-top:10px}
+@media(max-width:820px){.foia{grid-template-columns:1fr}}
+</style>
+<script>
+const f = document.querySelector<HTMLFormElement>('.foia')!, L = f.querySelector<HTMLElement>('.lettera')!, nota = f.querySelector<HTMLElement>('.nota')!, it = document.documentElement.lang === 'it';
+const val = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value.trim();
+const scrivi = () => {
+  const m = (v: string, vuoto: string) => { const k = document.createElement('mark'); k.textContent = v || `[${vuoto}]`; return k; };
+  L.replaceChildren('Oggetto: richiesta di accesso civico generalizzato (art. 5, comma 2, d.lgs. 33/2013)\n\nSpett.le ', m(val('ente'), 'ufficio'), ',\n\nai sensi dell’articolo 5, comma 2, del decreto legislativo 14 marzo 2013, n. 33, chiedo copia in formato digitale di: ', m(val('doc'), 'documenti o dati'), ', per il periodo dal ', m(val('da'), 'data'), ' al ', m(val('a'), 'data'),
+    '.\n\nSe una parte dei documenti non può essere comunicata, chiedo di oscurarla e di trasmettere il resto, come prevede l’articolo 5-bis, comma 4. Se i documenti sono presso un altro ufficio, chiedo di inoltrargli questa richiesta e di informarmi.\n\nResto in attesa di una risposta motivata entro trenta giorni, a questo stesso indirizzo.\n\n[nome e cognome]\n[data]');
+  const d = val('doc').toLowerCase();
+  nota.textContent = !d ? '' : /^(perch|come mai|vorrei sapere|cosa|che cosa|why|what|how)|\?$/.test(d) ? (it ? 'Così sembra una domanda. Un ufficio può rispondere di non dover dare spiegazioni: chiedi i documenti in cui sta la risposta.' : 'This reads like a question. An office can say it does not owe you explanations: ask for the documents that contain the answer.') : /\b(tutti|tutto|qualsiasi|ogni)\b/.test(d) ? (it ? '«Tutti» è un invito a dire che è troppo lavoro. Prova a restringere.' : 'Asking for “all” invites them to say it is too much work. Try to narrow it down.') : '';
+};
+f.addEventListener('input', scrivi); f.addEventListener('submit', e => e.preventDefault()); scrivi();
+const b = f.querySelector('button')!, testo = b.textContent;
+b.onclick = async () => { try { await navigator.clipboard.writeText(L.textContent!); b.textContent = f.dataset.ok!; } catch { b.textContent = f.dataset.no!; getSelection()!.selectAllChildren(L); } setTimeout(() => b.textContent = testo, 2500); };
+</script>

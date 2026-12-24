@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import Esercizio from './Esercizio.astro';
+import Video from './Video.astro';
+import video from '../data/video.json';
+import lavori from '../data/lavori.json';
+import saggi from '../data/saggi.json';
+import { url, urlSaggio, data } from '../lib.js';
+const { l } = Astro.props; const it = l === 'it'; const _ = (a, b) => it ? a : b;
+const S = (s) => urlSaggio(saggi.find(a => a.slug === s));
+const storie = [
+  [_('una laguna in Albania', 'a lagoon in Albania'), _('Chi decide se una costa si vende', 'Who decides if a coast is for sale'), url('albania', l), '/img/laguna.jpg', .02, .10, -6, .9, '88% 90%'],
+  [_('un ombrello bucato', 'an umbrella full of holes'), _('Chi può permettersi di parlare', 'Who can afford to speak up'), url('sapere', l) + '#bavaglio', '/img/piazza.jpg', .93, .58, 6, .9, '50% 80%'],
+  [_('un comizio del 1913', 'a rally in 1913'), _('Chi frena la corsa alle armi', 'Who slows the arms race'), S('machine-and-the-brakes'), '/img/jaures.jpg', .40, -.22, 3, .8, '54% 50%'],
+  [_('un magazzino in Texas', 'a warehouse in Texas'), _('Chi vive meglio, e chi lo misura', 'Who lives better, and who measures it'), url('europa', l), '/img/magazzino.jpg', .20, .76, 5, .8, '22% 60%'],
+  [_('un campo a Gjadër', 'a camp in Gjadër'), _('Dove finisce chi viene respinto', 'Where people end up when Europe says no'), S('the-returns'), '/img/gjader.jpg', .80, -.04, -5, .84, '70% 50%'],
+  [_('un ospedale di Berlino', 'a hospital in Berlin'), _('Chi si siede a trattare', 'Who sits at the bargaining table'), url('organizzarsi', l), '/img/video/mWwcoUOSuVA.jpg', .60, .78, -5, .8, '50% 30%'],
+];
+// 168 uffici in ordine mescolato ma sempre uguale
+const tipi = [...Array(94).fill('si'), ...Array(35).fill('no'), ...Array(30).fill('zi'), ...Array(9).fill('al')];
+let seme = 7; const caso = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+for (let i = tipi.length - 1; i > 0; i--) { const j = Math.floor(caso() * (i + 1)); [tipi[i], tipi[j]] = [tipi[j], tipi[i]]; }
+const pc = (n) => it ? `${n}%` : `${n.replace(',', '.')}%`;
+const stato = [[['76%', pc('17,2'), _('Stati Uniti', 'United States')], ['49.5%', pc('11,2'), _('Altri paesi ricchi', 'Other rich countries')]], [['58%', _('I più ricchi', 'The richest'), _('Stati Uniti. Sopravvivenza simile', 'United States. Similar survival')], ['58%', _('I più poveri', 'The poorest'), _('Europa occidentale. Sopravvivenza simile', 'Western Europe. Similar survival')]]];
+const claim = _('Storie di chi decide, di chi paga e di chi si organizza', 'Stories of who decides, who pays and who organises');
+---
+<Base l={l} pagina="home" titolo={`Andi Shehu. ${claim}`} descr={_('Video, saggi, documenti e strumenti per capire chi ha il potere di cambiare le cose, e per muoversi insieme ad altri.', 'Videos, essays, documents and tools for finding out who has the power to change things, and for acting together.')}>
+<section class="scena" id="inizio" data-c="cielo"><div class="pin">
+<div id="vids">{storie.map(v => <a class="v" href={v[2]} data-n={v[0]} data-p={JSON.stringify(v.slice(4, 8))}><img src={v[3]} alt={v[0]} style={`object-position:${v[8]}`}><span>{v[1]}</span></a>)}</div>
+<div class="frasi">
+<h1 id="uno"><span>{_('Che cosa c’entra', 'What does')}</span> <span class="cosa" id="cosa">{storie[0][0]}</span> <span>{_('con noi?', 'have to do with us?')}</span></h1>
+<div class="due" id="due"><h2>{claim}</h2><p>{_('Si parte da un posto preciso e si segue il filo fino a chi ha il potere di cambiare le cose. Qui trovi video, saggi, documenti e strumenti per muoverti insieme ad altri.', 'Start from one real place and follow the thread to whoever has the power to change things. Here you’ll find videos, essays, documents and tools for acting with others.')}</p></div>
+</div>
+<p class="giu" id="giu">{_('Scorri', 'Scroll')}</p>
+</div></section>
+
+<section class="scena" id="temi" data-c="intonaco" data-passi="3"><div class="pin"><div class="w duo">
+<div class="passi">
+<div class="on"><h2>{_('Chi se la passa meglio?', 'Who is better off?')}</h2><p>{_('Ci ripetono che l’Europa arranca e gli Stati Uniti corrono. Per la salute gli Stati Uniti spendono il 17,2% di quello che producono, contro l’11,2% di altri paesi ricchi confrontabili.', 'We keep hearing that Europe limps while America runs. On health, the United States spends 17.2% of what it produces, against 11.2% in comparable rich countries.')}</p><p class="fonte">Peterson-KFF Health System Tracker</p></div>
+<div><h2>{_('Dipende da che cosa misuri', 'Depends what you measure')}</h2><p>{_('Un gruppo di ricerca ha seguito per circa dieci anni più di 73.000 persone fra i 50 e gli 85 anni. Gli americani più ricchi non avevano più probabilità di sopravvivere degli europei occidentali più poveri.', 'Researchers followed more than 73,000 people aged 50 to 85 for about ten years. The richest Americans were no more likely to survive than the poorest western Europeans.')}</p><p class="fonte">{_('New England Journal of Medicine, 2025. È uno studio osservazionale: mostra un legame, non una causa.', 'New England Journal of Medicine, 2025. An observational study: it shows a link, not a cause.')}</p></div>
+<div><h2>{_('Chi ha scritto il punteggio?', 'Who keeps the score?')}</h2><p>{_('Dietro una frase che tutti ripetono c’è sempre qualcuno che ha scelto che cosa contare. Risalire a quella scelta è già un modo per discuterne.', 'Behind a line everyone repeats, somebody chose what to count. Tracing that choice is already a way of arguing with it.')}</p><a class="btn" href={url('europa', l)}>{_('Europa e Stati Uniti', 'Europe and the United States')}</a></div>
+</div>
+<div class="barre" id="barre" data-s={JSON.stringify(stato)} role="img" aria-label={_('Spesa sanitaria: Stati Uniti 17,2 per cento, altri paesi ricchi 11,2 per cento. Sopravvivenza simile fra americani più ricchi ed europei occidentali più poveri.', 'Health spending: United States 17.2 per cent, other rich countries 11.2 per cent. Similar survival for the richest Americans and the poorest western Europeans.')}>
+{stato[0].map((s, i) => <div class={`b ${i ? 'eu' : 'us'}`}><i style={`--h:${s[0]}`}>{s[1]}</i><b>{s[2]}</b></div>)}</div>
+</div></div></section>
+
+<section class="scena" id="sapere" data-c="notte" data-passi="5"><div class="pin"><div class="w duo">
+<div class="passi">
+<div class="on"><span class="num">168</span><p>{_('uffici giudiziari hanno ricevuto la stessa richiesta: i dati sui procedimenti per gli incendi boschivi. In Italia chiunque può chiedere un documento pubblico, senza dover dire perché.', 'Italian courts received the same request: their data on wildfire cases. In Italy anyone can ask for a public document without saying why.')}</p></div>
+<div><span class="num">94</span><p>{_('hanno mandato i dati. La legge funziona, quando qualcuno la applica.', 'sent the data. The law works when somebody applies it.')}</p></div>
+<div><span class="num">35</span><p>{_('hanno detto di no. Il Tribunale di Padova ha rifiutato per troppo lavoro. Quello di Genova, con una carenza di personale simile, ha inviato un foglio di calcolo.', 'said no. The court in Padua refused because of its workload. Genoa, about as short of staff, sent a spreadsheet.')}</p></div>
+<div><span class="num">30</span><p>{_('non hanno mai risposto. E nei casi raccolti finora, per chi tace non risulta nessuna conseguenza.', 'never replied. In the cases collected so far, silence has had no recorded consequences.')}</p><p class="fonte">{_('Dati al 20 ottobre 2026, raccolti da onData, info.nodes e Dati Bene Comune. Le altre nove risposte erano interlocutorie.', 'Data as of 20 October 2026, collected by onData, info.nodes and Dati Bene Comune. The other nine replies were interim ones.')}</p></div>
+<div><h2>{_('Il diritto di sapere è di tutti', 'The right to know is everyone’s')}</h2><p>{_('Le organizzazioni di Foia4Italy chiedono cinque modifiche alla legge e le hanno presentate alla Camera. Intanto la legge c’è, e puoi usarla oggi.', 'The Foia4Italy coalition wants five changes to the law and has presented them in parliament. Meanwhile the law exists, and you can use it today.')}</p><div class="btns"><a class="btn caldo" href={url('sapere', l) + '#scrivila'}>{_('Scrivi la tua richiesta', 'Write your own request')}</a><a class="btn chiaro" href={url('sapere', l)}>{_('Tutta la storia', 'The whole story')}</a></div></div>
+</div>
+<div id="punti" role="img" aria-label={_('168 uffici: 94 hanno dato i dati, 35 hanno negato, 30 non hanno risposto, 9 risposte interlocutorie', '168 courts: 94 sent the data, 35 refused, 30 never replied, 9 interim replies')}>{tipi.map(t => <i class={t} style={`--d:${(caso() * .45).toFixed(2)}s`} />)}</div>
+</div></div></section>
+
+<section class="scena" id="muoversi" data-c="cielo"><div class="pin">
+<div class="finestra" id="fin"><img src="/img/ombrelli.jpg" alt={_('Ombrelli arancioni pieni di buchi, con cartellini: opinione pubblica, chi denuncia abusi', 'Orange umbrellas full of holes, with labels in Italian: public opinion, people who report abuse')}></div>
+<div class="sopra" id="sopra"><h2>{_('Un ombrello bucato', 'An umbrella full of holes')}</h2><p>{_('Protegge quanto la legge italiana sulle cause bavaglio, che lascia fuori la gran parte dei casi.', 'It protects you about as well as Italy’s law on gagging lawsuits, which leaves most cases out.')}</p></div>
+<div class="dentro" id="dentro"><div class="w"><h2>{_('Così siamo andati in piazza', 'So we took it to the square')}</h2><p>{_('Il 22 ottobre 2026 le organizzazioni di CASE Italia hanno aperto questi ombrelli a Roma, in Piazza Capranica. Una campagna comincia così: si trova chi decide, si cercano alleati, ci si fa vedere.', 'On 22 October 2026 the organisations of CASE Italia opened these umbrellas in Piazza Capranica, Rome. Campaigns start like this: find who decides, look for allies, be seen.')}</p><div class="btns"><a class="btn chiaro" href="https://actionnetwork.org/petitions/parlare-non-deve-costare-un-processo/">{_('Firma la petizione', 'Sign the petition')}</a><a class="btn caldo" href={url('organizzarsi', l)}>{_('Come ci si organizza', 'How people organise')}</a></div></div></div>
+</div></section>
+
+<section class="sez" id="video" data-c="cielo"><div class="w testa"><h2>{_('Due minuti per storia', 'Two minutes a story')}</h2><div class="frecce"><button type="button" id="ind" aria-label={_('Video precedenti', 'Previous videos')}>←</button><button type="button" id="ava" aria-label={_('Video successivi', 'Next videos')}>→</button></div></div>
+<div class="nastro" id="nastro" tabindex="0" role="region" aria-label="Video">{video.map(v => <Video v={v} l={l} />)}</div>
+<div class="w"><a class="btn" href={url('video', l)}>{_('Tutti i video, con le fonti', 'All videos, with sources')}</a></div></section>
+
+<section class="sez" id="aula" data-c="intonaco"><div class="w"><h2>{_('In aula si prova insieme', 'Workshops are for trying things')}</h2><p class="lead">{_('Nei laboratori si lavora in gruppo su un caso: si cerca chi decide, si scrive una richiesta, ci si prepara a un no.', 'People work on a case in groups: they look for who decides, write a request and get ready for a no.')}</p>
+<Esercizio l={l} />
+<div class="btns"><a class="btn" href={url('aula', l)}>{_('I laboratori fatti finora', 'Workshops so far')}</a></div></div></section>
+
+<section class="sez" id="lavori" data-c="bianco"><div class="w"><h2>{_('Che cosa abbiamo fatto quest’anno', 'What we did this year')}</h2><ul class="elenco">{lavori.filter(x => x.home).map(x => <li><a href={x.url}><time datetime={x.data}>{data(x.data, l).replace(/ \d{4}$/, '')}</time><strong>{x[l][0]}</strong><span>{x[l][1]}</span></a></li>)}</ul>
+<div class="btns"><a class="btn" href={url('lavori', l)}>{_('Tutti i lavori', 'All the work')}</a><a class="btn caldo" href={url('chi', l)}>{_('Chi c’è dietro', 'Who is behind this')}</a></div></div></section>
+
+<section id="scrivimi" data-c="ombrello"><div class="w"><h2>{_('Tocca a te', 'Your turn')}</h2><div class="tre">
+<a href={url('scrivi', l) + '?per=storia'}><h3>{_('Racconta una storia', 'Tell a story')}</h3>{_('Succede qualcosa dove vivi che somiglia a qualcosa di più grande? Può diventare il prossimo video.', 'Is something happening where you live that looks like part of something bigger? It could be the next video.')}</a>
+<a href={url('scrivi', l) + '?per=laboratorio'}><h3>{_('Porta un laboratorio', 'Bring a workshop')}</h3>{_('In un’associazione, a scuola, in un comitato. Scrivi chi ci sarà e che cosa volete cambiare.', 'To an association, a school, a residents’ group. Say who will be there and what you want to change.')}</a>
+<a href={url('scrivi', l) + '?per=intervista'}><h3>{_('Chiedi un’intervista', 'Ask for an interview')}</h3>{_('Su trasparenza, cause bavaglio, lobbying, proteste, economia e politica europea.', 'On transparency, gagging lawsuits, lobbying, protest, and European politics and economics.')}</a></div></div></section>
+</Base>
+<style is:global>
+.scena{position:relative}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#inizio{height:420vh}
+.frasi{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 clamp(18px,5vw,70px);pointer-events:none;z-index:6}
+.frasi>*{grid-area:1/1}
+.frasi h1{font-size:clamp(38px,min(7vw,12.5vh),112px);line-height:1;letter-spacing:-.035em}.frasi h1 span{display:block}.frasi h1 .cosa{color:#fff;background:#241A45;border-radius:.22em;padding:.02em .24em .12em;margin:.08em auto;width:fit-content;max-width:100%}
+.frasi .due{align-self:start;padding-top:max(84px,13vh);opacity:0}
+.frasi .due h2{font-size:clamp(32px,min(5vw,8.4vh),70px);max-width:15em}
+.frasi .due p{margin:14px auto 0;max-width:34em;font-size:clamp(17px,1.6vw,21px)}
+.v{transition:box-shadow .3s;position:absolute;left:0;top:0;width:var(--vw,14vw);aspect-ratio:9/16;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(36,26,69,.26);will-change:transform;background:#241A45}
+.v.ora{box-shadow:0 0 0 5px #fff,0 18px 40px rgba(36,26,69,.35)}.v img{width:100%;height:100%;object-fit:cover;display:block}
+.v span{position:absolute;inset:auto 0 0;padding:40px 12px 12px;color:#fff;font-weight:600;font-size:15px;line-height:1.22;background:linear-gradient(transparent,rgba(20,12,45,.94) 38%);opacity:var(--o,0)}
+.giu{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-weight:600;font-size:16px}
+#temi{height:340vh}
+.duo{height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:center;padding-top:76px;padding-bottom:24px}
+.passi{display:grid}.passi>div{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .45s,transform .45s,visibility .45s;align-self:center}
+.passi>div.on{opacity:1;visibility:visible;transform:none}
+.passi h2{font-size:clamp(34px,4.9vw,70px)}.passi p{margin-top:18px;font-size:clamp(17px,1.5vw,21px);max-width:31em}.passi .fonte{font-size:15px;margin-top:14px}.passi .btn{margin-top:22px}.passi .btns{margin-top:22px}.passi .btns .btn{margin:0}
+.barre{height:min(66vh,600px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);align-items:end}
+.b{height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.b i{display:flex;align-items:flex-start;justify-content:center;text-align:center;font-style:normal;height:var(--h);border-radius:22px 22px 0 0;transition:height .9s cubic-bezier(.2,.8,.2,1);font-family:"Gabarito Variable",Arial;font-weight:800;font-size:clamp(30px,4.6vw,66px);padding-top:.28em;line-height:1;overflow:hidden}
+.b.us i{background:var(--ombrello)}.b.eu i{background:#fff}
+.b b{font-size:clamp(15px,1.3vw,18px);line-height:1.25;padding-top:12px;min-height:4.2em}
+#sapere{height:440vh}
+#punti{display:grid;grid-template-columns:repeat(14,1fr);gap:clamp(5px,.75vw,11px);width:100%;max-width:min(600px,80vh)}
+#punti i{aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid #fff;transition:background .5s var(--d),border-color .5s var(--d),transform .5s var(--d),opacity .5s var(--d)}
+#punti:is(.p1,.p2,.p3,.p4) .si{background:var(--ombrello);border-color:var(--ombrello)}
+#punti.p1 i:not(.si){opacity:.35}
+#punti:is(.p2,.p3,.p4) .no{background:var(--rosa);border-color:var(--rosa);border-radius:22%}
+#punti.p2 i:not(.si,.no){opacity:.35}
+#punti:is(.p3,.p4) .zi{background:transparent;transform:scale(.82)}
+#punti:is(.p3,.p4) .al{opacity:.45;transform:scale(.6)}
+.num{font-family:"Gabarito Variable",Arial;font-weight:800;font-size:clamp(76px,13vw,190px);line-height:.85;letter-spacing:-.05em;display:block;margin-bottom:.12em}
+#muoversi{height:300vh}
+.finestra{position:absolute;inset:0;clip-path:inset(var(--y,30%) var(--x,32%) round var(--r,28px))}
+.finestra img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.25))}
+.finestra::after{content:"";position:absolute;inset:0;background:#241A45;opacity:var(--k,0)}
+.sopra{position:absolute;inset:0;display:grid;align-content:space-between;justify-items:center;text-align:center;padding:92px 20px 40px}
+.sopra h2{font-size:clamp(40px,7vw,104px)}.sopra p{font-size:clamp(17px,1.6vw,21px);max-width:32em}
+.dentro{position:absolute;inset:0;display:flex;align-items:center;color:#fff}.dentro h2{max-width:12em}.dentro p{max-width:33em;margin-top:18px;font-size:clamp(18px,1.6vw,22px)}
+.testa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px}
+.frecce{display:flex;gap:10px}.frecce button{width:52px;height:52px;border-radius:50%;border:0;background:#241A45;color:#fff;font:700 22px/1 Arial;cursor:pointer}
+.nastro{--m:max(var(--lato),calc((100vw - 1240px)/2 + 48px));display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:38px var(--m) 30px;scroll-padding-inline:var(--m);scrollbar-width:none}
+.nastro>a{flex:0 0 min(270px,66vw);scroll-snap-align:start}
+#scrivimi{min-height:92svh;display:flex;align-items:center;padding:clamp(100px,16vh,170px) 0 80px}
+#scrivimi h2{font-size:clamp(56px,11.5vw,180px);line-height:.88;letter-spacing:-.045em}
+.tre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:48px}
+.tre a{background:#fff;border-radius:24px;padding:26px;text-decoration:none;transition:transform .3s}
+.tre a:hover{transform:translateY(-6px) rotate(-.6deg)}.tre h3{font-size:29px;margin-bottom:8px}
+@media(max-width:760px){#giu{display:none}
+.duo{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px;align-items:start}.barre{height:100%;max-height:44vh;order:2;align-self:end}.passi>div{align-self:start}.b b{min-height:3.8em}
+#punti{max-width:none;width:min(100%,42vh);justify-self:center;align-self:end;gap:4px}#punti i{border-width:2px}.passi .btn{padding:12px 18px;font-size:16px}}
+</style>
+<script>
+const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+const cl = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a: number, b: number, t: number) => a + (b - a) * t, dolce = (t: number) => t < .5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
+const tess = [...document.querySelectorAll<HTMLElement>('.v')].map(e => ({ e, n: e.dataset.n!, p: JSON.parse(e.dataset.p!) as number[] }));
+const nas = $('#nastro'), va = (d: number) => nas.scrollBy({ left: d * 288, behavior: calmo.matches ? 'auto' : 'smooth' });
+$('#ind').onclick = () => va(-1); $('#ava').onclick = () => va(1);
+const prog = (el: HTMLElement) => { const r = el.getBoundingClientRect(); return cl(-r.top / (r.height - innerHeight)); };
+const stadio = new Map<HTMLElement, number>();
+const passo = (s: HTMLElement) => { const n = +s.dataset.passi!, k = Math.min(n - 1, Math.floor(prog(s) * n)); if (stadio.get(s) === k) return -1; stadio.set(s, k); [...s.querySelector('.passi')!.children].forEach((d, i) => d.classList.toggle('on', i === k)); return k; };
+const barre = [...document.querySelectorAll('#barre .b')], stato = JSON.parse($('#barre').dataset.s!);
+let qui = -1;
+function muovi() {
+  const W = document.documentElement.clientWidth, H = innerHeight, tel = W < 760;
+  const p = prog($('#inizio')), t = calmo.matches ? +(p > .55) : dolce(cl((p - .5) / .34)), q = Math.min(5, Math.floor(p / .5 * 6));
+  if (qui !== q) { qui = q; $('#cosa').textContent = tess[q].n; }
+  const col = tel ? 3 : 6, g = tel ? 10 : 16, w = tel ? Math.min((W - 36 - g * 2) / 3, (H * .27) * 9 / 16) : Math.min((Math.min(W, 1240) - 96 - g * 5) / 6, (H * (H < 660 ? .39 : .52)) * 9 / 16), h = w * 16 / 9;
+  $('#vids').style.setProperty('--vw', w + 'px');
+  const x0 = (W - (w * col + g * (col - 1))) / 2, y0 = tel ? H - (h * 2 + g) - 18 : H - h - 34;
+  tess.forEach(({ e, p: v }, i) => { const on = i === q && t < .02; e.classList.toggle('ora', on); const s = mix(v[3] * (on ? 1.16 : 1), 1, t), x = mix(v[0] * (W - w * .6), x0 + (i % col) * (w + g), t), y = mix(v[1] * H - Math.min(p, .5) * H * .1 * (i % 3 - 1), y0 + Math.floor(i / col) * (h + g), t);
+    e.style.transform = `translate(${x}px,${y}px) rotate(${mix(on ? 0 : v[2], 0, t)}deg) scale(${s})`; e.style.setProperty('--o', String(cl((t - .8) * 5))); e.style.zIndex = i % 2 ? '1' : '3'; });
+  const d = $('#due'); $('#uno').style.opacity = String(1 - cl((p - .5) / .1)); const dd = cl((p - .62) / .12); d.style.opacity = String(dd); d.style.transform = `translateY(${(1 - dd) * 30}px)`; $('#giu').style.opacity = String(1 - cl(p * 12));
+  let k = passo($('#temi')); if (k >= 0) barre.forEach((b, i) => { const s = stato[Math.min(k, 1)][i], f = b.firstElementChild as HTMLElement; f.style.setProperty('--h', s[0]); f.textContent = s[1]; f.style.fontSize = k ? 'clamp(20px,2.5vw,36px)' : ''; b.lastElementChild!.textContent = s[2]; });
+  k = passo($('#sapere')); if (k >= 0) $('#punti').className = 'p' + k;
+  const z = prog($('#muoversi')), a = calmo.matches ? +(z > .3) : dolce(cl(z / .55)), f = $('#fin').style;
+  f.setProperty('--x', mix(tel ? 12 : 30, 0, a) + '%'); f.setProperty('--y', mix(tel ? 32 : 33, 0, a) + '%'); f.setProperty('--r', mix(28, 0, a) + 'px'); f.setProperty('--z', String(mix(1.3, 1.02, a))); f.setProperty('--k', String(cl((z - .55) / .2) * .78));
+  $('#sopra').style.opacity = String(1 - cl(z / .28)); const de = cl((z - .62) / .18), D = $('#dentro'); D.style.opacity = String(de); D.style.transform = `translateY(${(1 - de) * 36}px)`; D.style.visibility = de > .05 ? 'visible' : 'hidden';
+}
+let att = false; const chiedi = () => { if (!att) { att = true; requestAnimationFrame(() => { att = false; muovi(); }); } };
+addEventListener('scroll', chiedi, { passive: true }); addEventListener('resize', chiedi); calmo.addEventListener('change', chiedi); muovi();
+</script>

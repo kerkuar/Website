@@ -1,0 +1,28 @@
+---
+import Esercizio from './Esercizio.astro';
+const { l } = Astro.props; const it = l === 'it';
+const d = it ? [
+  ['Chi può dire sì?', 'Una persona con nome e ufficio. «Il Comune» non firma niente, un’assessora sì. Se non sai chi è, è la prima cosa da scoprire.'],
+  ['Che cosa gli chiediamo?', 'Una cosa sola, che si possa fare e contare. Se fra sei mesi non sapreste dire se è successa, è ancora un desiderio.'],
+  ['Perché dovrebbe ascoltarci?', 'Pensa a che cosa gli costa ignorarvi: voti, reputazione, un ufficio bloccato, una pagina di giornale. Se non gli costa niente, aspetterà.'],
+  ['Chi manca in questa stanza?', 'Chi vive il problema ogni giorno, chi conosce chi decide, chi non è d’accordo ma potrebbe cambiare idea. Invitali prima di avere già deciso tutto.'],
+  ['Chi fa che cosa, entro venerdì?', 'Un nome accanto a ogni compito e la data del prossimo incontro. Senza, il gruppo finisce quando ci si saluta.'],
+] : [
+  ['Who can say yes?', 'A person, with a name and an office. “The council” doesn’t sign anything, a councillor does. If you don’t know who it is, find that out first.'],
+  ['What are we asking them for?', 'One thing, which can be done and counted. If in six months you couldn’t tell whether it happened, it is still a wish.'],
+  ['Why should they listen?', 'Think about what it costs them to ignore you: votes, reputation, a department at a standstill, a page in the paper. If it costs nothing, they will wait.'],
+  ['Who is missing from this room?', 'People who live with the problem every day, people who know the person who decides, people who disagree but might change their minds. Invite them before you’ve settled everything.'],
+  ['Who does what by Friday?', 'A name next to each task and a date for the next meeting. Without them the group ends when you say goodbye.'],
+];
+---
+<section class="sez" id="domande" data-c="intonaco"><div class="w dom"><div><h2>{it ? 'Cinque domande prima di muoversi' : 'Five questions before you start'}</h2><p class="lead">{it ? 'Fatele in gruppo, ad alta voce, con un foglio al muro.' : 'Ask them as a group, out loud, with a sheet of paper on the wall.'}</p></div>
+<div>{d.map(([q, r], i) => <details open={i === 0}><summary>{q}</summary><p>{r}</p></details>)}</div></div>
+<div class="w"><Esercizio l={l} /></div></section>
+<style>
+.dom{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:start}
+details{border-top:3px solid currentColor}details:last-child{border-bottom:3px solid currentColor}
+summary{cursor:pointer;list-style:none;font-family:"Gabarito Variable",Arial;font-weight:700;font-size:clamp(24px,2.6vw,36px);line-height:1.12;padding:18px 44px 18px 0;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:36px;line-height:1.1}details[open] summary::after{content:"−"}
+details p{padding:0 44px 24px 0;font-size:19px}
+@media(max-width:820px){.dom{grid-template-columns:1fr}}
+</style>

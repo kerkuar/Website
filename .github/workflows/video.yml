@@ -1,0 +1,20 @@
+name: Aggiorna i video
+on:
+  schedule: [{ cron: '23 4 * * 1,4' }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/video.mjs
+      - run: |
+          git add src/data/ultimi.json public/img/video
+          git diff --cached --quiet && exit 0
+          git config user.name "Aggiornamento video"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Nuovi video da YouTube"
+          git push

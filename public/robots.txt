@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://andishehu.eu/sitemap-index.xml

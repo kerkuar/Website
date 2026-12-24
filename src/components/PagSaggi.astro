@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import saggi from '../data/saggi.json';
+import { urlSaggio, data } from '../lib.js';
+const { l } = Astro.props; const it = l === 'it';
+const via = it ? 'the-pelican-and-the-flamingo' : 'il-pellicano-e-il-fenicottero';
+const S = saggi.filter(a => a.slug !== via).sort((a, b) => (it ? (b.lang === 'it') - (a.lang === 'it') : 0) || b.date.localeCompare(a.date));
+---
+<Base l={l} pagina="saggi" titolo={it ? 'Saggi' : 'Essays'} descr={it ? 'Saggi su Europa, Stati Uniti, Albania ed economia politica.' : 'Essays on Europe, the United States, Albania and political economy.'} colore="rosa" immagine="/img/laguna.jpg">
+<section class="testata"><div class="w"><h1>{it ? 'Per chi ha dieci minuti in più' : 'For when you have ten more minutes'}</h1><p class="lead">{it ? <>Saggi usciti nel 2026 nella newsletter <a href="https://shehuandi.substack.com">The Continental Brief</a> e altrove. Ognuno resta nella lingua in cui è stato scritto.</> : <>Essays from 2026, published in the newsletter <a href="https://shehuandi.substack.com">The Continental Brief</a> and elsewhere. Each one stays in the language it was written in.</>}</p></div></section>
+<section class="w lista">{S.map((a, i) => <a class:list={['scheda', { grande: i === 0 }]} href={urlSaggio(a)}><img src={a.immagine} alt="" loading={i ? 'lazy' : 'eager'}><div><h2><span lang={a.lang}>{a.title}</span></h2><p><span lang={a.lang}>{a.subtitle}</span></p><p class="fonte"><time datetime={a.date}>{data(a.date, l)}</time>, {a.reading_time.replace('min', it ? 'minuti' : 'minutes')}{it && a.lang === 'en' ? ', in inglese' : ''}{!it && a.lang === 'it' ? ', in Italian' : ''}{a.testata ? (it ? ', su ' : ', in ') + a.testata : ''}</p></div></a>)}</section>
+</Base>
+<style>
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 28px;padding-bottom:130px}
+h2{font-size:clamp(28px,3vw,42px);margin-top:16px}.scheda:hover h2{text-decoration:underline;text-decoration-thickness:.06em}.scheda p{max-width:32em}.scheda img{aspect-ratio:16/10}
+.grande{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}.grande h2{font-size:clamp(36px,5vw,72px)}.grande p{font-size:19px}
+@media(max-width:760px){.lista,.grande{grid-template-columns:1fr}.grande{gap:0}}
+</style>

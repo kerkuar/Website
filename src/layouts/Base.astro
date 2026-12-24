@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/gabarito';
+import '@fontsource-variable/instrument-sans';
+import '../styles/base.css';
+import { url } from '../lib.js';
+const { l, titolo, descr, pagina, colore = 'cielo', altra, immagine = '/img/ombrelli.jpg', solo = false } = Astro.props;
+const it = l === 'it', o = it ? 'en' : 'it';
+const alt = altra ?? (pagina ? url(pagina, o) : url('home', o));
+const voci = it
+  ? [['Temi', url('home', l) + '#temi', ''], ['Video', url('video', l), 'video'], ['Saggi', url('saggi', l), 'saggi'], ['In aula', url('aula', l), 'aula'], ['Lavori', url('lavori', l), 'lavori'], ['Tocca a te', url('scrivi', l), 'scrivi']]
+  : [['Topics', url('home', l) + '#temi', ''], ['Videos', url('video', l), 'video'], ['Essays', url('saggi', l), 'saggi'], ['Workshops', url('aula', l), 'aula'], ['Work', url('lavori', l), 'lavori'], ['Your turn', url('scrivi', l), 'scrivi']];
+const temi = ['europa', 'sapere', 'organizzarsi', 'albania'];
+const qui = new URL(Astro.url.pathname, Astro.site).href;
+const tit = pagina === 'home' ? titolo : `${titolo} | Andi Shehu`;
+---
+<!doctype html>
+<html lang={l}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{tit}</title>
+<meta name="description" content={descr}>
+<link rel="canonical" href={qui}>
+{!solo && <link rel="alternate" hreflang={l} href={qui} />}
+{!solo && <link rel="alternate" hreflang={o} href={new URL(alt, Astro.site).href} />}
+<meta property="og:title" content={titolo}><meta property="og:description" content={descr}><meta property="og:url" content={qui}><meta property="og:type" content={solo ? 'article' : 'website'}><meta property="og:image" content={new URL(immagine, Astro.site).href}><meta property="og:locale" content={it ? 'it_IT' : 'en_GB'}><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#A6D2F6">
+<slot name="testa" />
+</head>
+<body data-c={colore}>
+<a class="salta" href="#contenuto">{it ? 'Vai al contenuto' : 'Skip to content'}</a>
+<header class="nav"><a class="n" href={url('home', l)}>Andi Shehu</a>
+<div class="menu"><button type="button" aria-expanded="false" aria-controls="voci">Menu</button><nav id="voci" aria-label={it ? 'Pagine' : 'Pages'}>{voci.map(([n, h, k]) => <a href={h} aria-current={(k && k === pagina) || (!k && temi.includes(pagina)) ? 'page' : undefined}>{n}</a>)}</nav>
+<a class="lin" href={alt} lang={o} hreflang={o}>{it ? 'English' : 'Italiano'}</a></div></header>
+<main id="contenuto"><slot /></main>
+<footer class="piede"><div class="w"><a class="tit" href={url('chi', l)}>{it ? 'Chi c’è dietro' : 'Who is behind this'}</a>
+<nav aria-label="Social"><a href="https://www.instagram.com/sheh.andi/">Instagram</a><a href="https://www.youtube.com/@shehuandi">YouTube</a><a href="https://www.tiktok.com/@andishehu670">TikTok</a><a href="https://shehuandi.substack.com">Substack</a><a href="https://www.linkedin.com/in/andishehu">LinkedIn</a><a href={url('scrivi', l) + '#dati'}>{it ? 'Privacy e crediti' : 'Privacy and credits'}</a></nav></div></footer>
+<dialog class="lettore" aria-label="Video"><button type="button" aria-label={it ? 'Chiudi' : 'Close'}>×</button></dialog>
+<script>
+const b = document.body, sez = [...document.querySelectorAll<HTMLElement>('main [data-c]')];
+const primo = b.dataset.c!;
+const colora = () => { let c = primo; for (const s of sez) if (s.getBoundingClientRect().top < innerHeight * .5) c = s.dataset.c!; if (b.dataset.c !== c) b.dataset.c = c; };
+addEventListener('scroll', colora, { passive: true }); addEventListener('resize', colora); colora();
+const m = document.querySelector('.menu')!, mb = m.querySelector('button')!;
+const apri = (v: boolean) => { m.classList.toggle('aperto', v); mb.setAttribute('aria-expanded', String(v)); };
+mb.onclick = () => apri(!m.classList.contains('aperto'));
+m.querySelectorAll('a').forEach(a => a.addEventListener('click', () => apri(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('aperto')) { apri(false); mb.focus(); } });
+const d = document.querySelector<HTMLDialogElement>('dialog.lettore')!;
+addEventListener('click', e => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-yt]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); d.querySelector('iframe')?.remove();
+  const f = document.createElement('iframe'); f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.title = a.dataset.titolo || 'Video';
+  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`; d.append(f); d.showModal();
+});
+d.addEventListener('close', () => d.querySelector('iframe')?.remove());
+d.addEventListener('click', e => { if (e.target === d || (e.target as Element).closest('button')) d.close(); });
+</script>
+</body>
+</html>

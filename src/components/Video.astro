@@ -1,0 +1,11 @@
+---
+// Una scheda video verticale. v = voce di video.json
+import { url } from '../lib.js';
+const { v, l } = Astro.props; const t = v[l];
+---
+<a class="vid" href={`https://www.youtube.com/shorts/${v.id}`} data-yt={v.id} data-titolo={t[0]}><img src={`/img/video/${v.id}.jpg`} alt="" loading="lazy" width="480" height="853"><b>{t[0]}</b></a>
+<style>
+.vid{display:block;text-decoration:none}.vid img{width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;object-position:50% 30%;border-radius:22px;display:block;transition:transform .35s}
+.vid:hover img{transform:scale(.975) rotate(-.5deg)}
+.vid b{display:block;font-family:"Gabarito Variable",Arial;font-weight:700;font-size:23px;line-height:1.12;margin-top:14px}
+</style>
