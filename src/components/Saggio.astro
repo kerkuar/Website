@@ -10,9 +10,9 @@ const html = marked.parse(md, { gfm: true });
 const gemello = { 'il-pellicano-e-il-fenicottero': 'the-pelican-and-the-flamingo', 'the-pelican-and-the-flamingo': 'il-pellicano-e-il-fenicottero' }[a.slug];
 const altra = gemello ? urlSaggio(saggi.find(x => x.slug === gemello)) : url('saggi', it ? 'en' : 'it');
 const S = saggi.filter(x => !x.esterno && (it ? x.slug !== 'the-pelican-and-the-flamingo' : x.lang === 'en')), poi = S[(S.indexOf(a) + 1) % S.length];
-const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.summary, datePublished: a.date, inLanguage: l, image: new URL(a.immagine, Astro.site).href, author: { '@type': 'Person', name: 'Andi Shehu', url: 'https://andishehu.eu' } };
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.subtitle, datePublished: a.date, inLanguage: l, image: new URL(a.immagine, Astro.site).href, author: { '@type': 'Person', name: 'Andi Shehu', url: 'https://andishehu.eu' } };
 ---
-<Base l={l} pagina="saggi" titolo={a.title} descr={a.summary} colore="rosa" altra={altra} solo={!gemello} immagine={a.immagine}>
+<Base l={l} pagina="saggi" titolo={a.title} descr={a.subtitle} colore="rosa" altra={altra} solo={!gemello} immagine={a.immagine}>
 <script slot="testa" type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
 <article>
 <header class="testata"><div class="w"><h1>{a.title}</h1><p class="lead">{a.subtitle}</p><p class="data"><time datetime={a.date}>{data(a.date, l)}</time>, {a.reading_time.replace('min', it ? 'minuti' : 'minutes')}{nota && <>. {nota[0]} <a href={nota[1 + 1]}>{nota[1]}</a></>}</p></div>
