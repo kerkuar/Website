@@ -20,9 +20,9 @@ Eleonora Celoria, a lawyer with the Italian legal network ASGI, read the home-se
 ### The pilot failed in the right direction
 The practical story is the strangest of the three. Europe ran the experiment, at full scale, with real money and real people and the results are public. I can be more precise than that: someone I love went and looked.
 
-![Francesca Romana D’Antuono protesting outside of Gjadër when she was not granted entry. Entry is incredibly difficult.](images/the-returns-francesca.jpg)
+![Francesca Romana D’Antuono protesting outside the Gjadër centre in early December 2024. This time she did not get in.](images/the-returns-francesca.jpg)
 
-*Francesca Romana D’Antuono protesting outside of Gjadër when she was not granted entry. Entry is incredibly difficult.*
+*Francesca Romana D’Antuono protesting outside the Gjadër centre in early December 2024. This time she did not get in.*
 
 On 22 November 2024, [Francesca Romana D’Antuono](https://www.linkiesta.it/2024/11/fallimento-centro-migranti-albania-soldi-gjader/), co-president of the pan-European party Volt Europa and, I should disclose, my partner, entered the Gjadër centre with four members of European parliaments. Six weeks earlier the Italian government had declared it open and operational. What she found was a building site pretending to be an institution: work machines parked and switched off with no one near them, a first-reception block with 350 of its planned 880 places finished, a repatriation wing with twenty-four. The cooperative contracted to run the centre had just sent its workers home to Italy; they were paid per migrant and there were no migrants. What remained, on a site of seventy-seven thousand square metres, was a handful of Albanian cleaners, seven administrators and twelve Italian agents out of the 295 the plans called for, guarding cell after empty cell. *Don’t you get bored here?* Francesca asked some of them. A shrug came back and an answer I have not been able to forget, because half of twentieth-century history fits inside it: “There’s nothing to do. But we have to stay, because we were asked to.”
 
